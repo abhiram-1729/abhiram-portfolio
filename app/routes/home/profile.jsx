@@ -1,3 +1,4 @@
+import config from '~/config.json';
 import profileImgLarge from '~/assets/profile-large.jpg';
 import profileImgPlaceholder from '~/assets/profile-placeholder.jpg';
 import profileImg from '~/assets/profile.jpg';
@@ -6,7 +7,6 @@ import { DecoderText } from '~/components/decoder-text';
 import { Divider } from '~/components/divider';
 import { Heading } from '~/components/heading';
 import { Image } from '~/components/image';
-import { Link } from '~/components/link';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
@@ -21,7 +21,7 @@ const ProfileText = ({ visible, titleId }) => (
       <DecoderText text="Hi there" start={visible} delay={500} />
     </Heading>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I’m <strong>Abhiram Rangoon</strong>, an AI / GenAI & Software Engineer currently working at <Link href="https://reatchall.com" target="_blank" rel="noopener noreferrer">Reatchall</Link> in Hyderabad. I specialize in building end-to-end ML & LLM-powered systems, production RAG applications, and scalable microservices.
+      I’m <strong>Abhiram Rangoon</strong>, a Junior Software Engineer at Villagkart. I work on enterprise resource planning (ERP) software and specialize in machine learning, retrieval-augmented generation and microservices.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
       My stack includes <strong>Python, PyTorch, LangChain, Node.js, React, and Vector DBs</strong>. I focus on translating real-world engineering challenges into high-performance, reliable AI solutions.
@@ -59,7 +59,7 @@ export const Profile = ({ id, visible, sectionRef }) => {
                 </Button>
                 <Button
                   secondary
-                  href="https://github.com/abhiram-1729"
+                  href={`https://github.com/${config.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   icon="arrow-right"

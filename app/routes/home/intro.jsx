@@ -1,3 +1,4 @@
+import heroAvatar from '~/assets/hero-abhiram.png';
 import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';
 import { Section } from '~/components/section';
@@ -68,49 +69,91 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
                 <DisplacementSphere />
               </Suspense>
             )}
-            <header className={styles.text}>
-              <h1 className={styles.name} data-visible={visible} id={titleId}>
-                <DecoderText text={config.name} delay={500} />
-              </h1>
-              <Heading level={0} as="h2" className={styles.title}>
-                <VisuallyHidden className={styles.label}>
-                  {`${config.role} + ${introLabel}`}
-                </VisuallyHidden>
-                <span aria-hidden className={styles.row}>
-                  <span
-                    className={styles.word}
-                    data-status={status}
-                    style={cssProps({ delay: tokens.base.durationXS })}
-                  >
-                    {config.role}
-                  </span>
-                  <span className={styles.line} data-status={status} />
-                </span>
-                <div className={styles.row}>
-                  {disciplines.map(item => (
-                    <Transition
-                      unmount
-                      in={item === currentDiscipline}
-                      timeout={{ enter: 3000, exit: 2000 }}
-                      key={item}
+            <div className={styles.composition}>
+              <header className={styles.text}>
+                <h1 className={styles.name} data-visible={visible} id={titleId}>
+                  {config.name.split(' ').map(word => (
+                    <DecoderText key={word} text={word} delay={500} />
+                  ))}
+                </h1>
+                <Heading level={0} as="h2" className={styles.title}>
+                  <VisuallyHidden className={styles.label}>
+                    {`${config.role} + ${introLabel}`}
+                  </VisuallyHidden>
+                  <span aria-hidden className={styles.row}>
+                    <span
+                      className={styles.word}
+                      data-status={status}
+                      style={cssProps({ delay: tokens.base.durationXS })}
                     >
-                      {({ status, nodeRef }) => (
-                        <span
-                          aria-hidden
-                          ref={nodeRef}
-                          className={styles.word}
-                          data-plus={true}
-                          data-status={status}
-                          style={cssProps({ delay: tokens.base.durationL })}
-                        >
-                          {item}
-                        </span>
-                      )}
-                    </Transition>
+                      {config.role}
+                    </span>
+                    <span className={styles.line} data-status={status} />
+                  </span>
+                  <div className={styles.row}>
+                    {disciplines.map(item => (
+                      <Transition
+                        unmount
+                        in={item === currentDiscipline}
+                        timeout={{ enter: 3000, exit: 2000 }}
+                        key={item}
+                      >
+                        {({ status, nodeRef }) => (
+                          <span
+                            aria-hidden
+                            ref={nodeRef}
+                            className={styles.word}
+                            data-plus={true}
+                            data-status={status}
+                            style={cssProps({ delay: tokens.base.durationL })}
+                          >
+                            {item}
+                          </span>
+                        )}
+                      </Transition>
+                    ))}
+                  </div>
+                </Heading>
+              </header>
+              <div className={styles.character} aria-hidden="true">
+                <img src={heroAvatar} alt="" fetchpriority="high" draggable={false} />
+                <svg className={styles.details} viewBox="0 0 1254 1254">
+                  <defs>
+                    <linearGradient id="lid-skin" x2="0" y2="1">
+                      <stop stopColor="#e98339" />
+                      <stop offset="1" stopColor="#ffad63" />
+                    </linearGradient>
+                  </defs>
+                  <g className={styles.blink}>
+                    <path
+                      fill="url(#lid-skin)"
+                      d="M487 412Q490 374 533 378Q570 384 567 424Q537 462 493 431Z"
+                    />
+                    <path fill="#29120e" d="M489 414Q525 438 563 411Q537 447 489 414Z" />
+                  </g>
+                  <g
+                    className={styles.drops}
+                    fill="#a14410"
+                    stroke="#60290d"
+                    strokeWidth="2"
+                  >
+                    <ellipse cx="342" cy="638" rx="5" ry="8" />
+                    <ellipse cx="426" cy="687" rx="4" ry="6" />
+                  </g>
+                </svg>
+                <svg className={styles.steam} viewBox="0 0 60 100">
+                  <path d="M16 98 C42 66 -5 57 20 13" />
+                  <path d="M35 98 C62 68 13 48 45 2" />
+                </svg>
+              </div>
+              <div aria-hidden="true" className={styles.outline}>
+                <div className={styles.lettering}>
+                  {config.name.split(' ').map(word => (
+                    <span key={word}>{word}</span>
                   ))}
                 </div>
-              </Heading>
-            </header>
+              </div>
+            </div>
             <RouterLink
               to="/#project-1"
               className={styles.scrollIndicator}

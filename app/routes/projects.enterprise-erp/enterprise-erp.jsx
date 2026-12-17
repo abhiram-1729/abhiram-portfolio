@@ -1,121 +1,40 @@
-import backgroundSprLarge from '~/assets/spr-background-large.jpg';
-import backgroundSprPlaceholder from '~/assets/spr-background-placeholder.jpg';
-import backgroundSpr from '~/assets/spr-background.jpg';
-import p1 from '~/assets/p1.png';
-import p11 from '~/assets/p11.png';
-import { Footer } from '~/components/footer';
-import { useTheme } from '~/components/theme-provider';
-import {
-  ProjectBackground,
-  ProjectContainer,
-  ProjectHeader,
-  ProjectImage,
-  ProjectSection,
-  ProjectSectionContent,
-  ProjectSectionHeading,
-  ProjectSectionText,
-  ProjectTextRow,
-} from '~/layouts/project';
+import { CaseStudy } from '~/layouts/case-study';
 import { baseMeta } from '~/utils/meta';
-import { media } from '~/utils/style';
-
-const title = 'Multi-Service Enterprise ERP Platform';
+import dashboard from '~/assets/p1.png';
+import login from '~/assets/p11.png';
 const description =
-  'Architected and developed a multi-service enterprise ERP platform integrating consumer services, partner/vendor management, inventory operations, and HRMS with a modular microservices architecture.';
-const roles = [
-  'Microservices Architecture',
-  'Backend Development',
-  'IAM & Security (JWT, Argon2)',
-  'Database Modeling (PostgreSQL & Prisma)',
-];
+  'I built a shared platform for vendor, HR and inventory teams. Staff sign in once, and each service checks which records they can access.';
 
-export const meta = () => {
-  return baseMeta({ title, description, prefix: 'Projects' });
-};
+export const meta = () =>
+  baseMeta({ title: 'Enterprise ERP', description, prefix: 'Projects' });
 
-export const EnterpriseErp = () => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-
-  return (
-    <>
-      <ProjectContainer>
-        <ProjectBackground
-          opacity={isDark ? 0.5 : 0.8}
-          src={backgroundSpr}
-          srcSet={`${backgroundSpr} 1080w, ${backgroundSprLarge} 2160w`}
-          placeholder={backgroundSprPlaceholder}
-        />
-        <ProjectHeader
-          title={title}
-          description={description}
-          roles={roles}
-        />
-        <ProjectSection padding="top">
-          <ProjectSectionContent>
-            <ProjectImage
-              raised
-              srcSet={`${p1} 1280w`}
-              width={1280}
-              height={800}
-              sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
-              alt="Multi-Service Enterprise ERP Dashboard Interface"
-            />
-          </ProjectSectionContent>
-        </ProjectSection>
-
-        <ProjectSection>
-          <ProjectTextRow>
-            <ProjectSectionHeading>Architecture & System Overview</ProjectSectionHeading>
-            <ProjectSectionText>
-              The platform is built on a modular microservices architecture designed for high throughput and fault-tolerant enterprise operations. It integrates distinct services across identity management, partner portals, workforce management, and supply chain operations.
-            </ProjectSectionText>
-          </ProjectTextRow>
-        </ProjectSection>
-
-        <ProjectSection>
-          <ProjectTextRow>
-            <ProjectSectionHeading>Identity & Access Management (IAM)</ProjectSectionHeading>
-            <ProjectSectionText>
-              Implemented centralized authentication using Argon2 password hashing algorithms and signed JWT tokens with granular Role-Based Access Control (RBAC). This enforces access controls across all microservices and API gateways.
-            </ProjectSectionText>
-          </ProjectTextRow>
-        </ProjectSection>
-
-        <ProjectSection>
-          <ProjectSectionContent>
-            <ProjectImage
-              raised
-              srcSet={`${p11} 1280w`}
-              width={1280}
-              height={800}
-              sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
-              alt="Enterprise ERP Module Operations & Analytics"
-            />
-          </ProjectSectionContent>
-        </ProjectSection>
-
-        <ProjectSection>
-          <ProjectTextRow>
-            <ProjectSectionHeading>Core Modules & Operations</ProjectSectionHeading>
-            <ProjectSectionText>
-              • <strong>Partner & Vendor Management Portal:</strong> Automated partner onboarding, ticket settlements, and contractual commission logic.<br />
-              • <strong>HRMS Platform:</strong> Employee lifecycle management, automated attendance logging, leaves, and salary workflows.<br />
-              • <strong>Inventory & Order Engine:</strong> Real-time visibility into stock levels, automated low-inventory alerts, and transactional audit trails.
-            </ProjectSectionText>
-          </ProjectTextRow>
-        </ProjectSection>
-
-        <ProjectSection>
-          <ProjectTextRow>
-            <ProjectSectionHeading>Tech Stack & Key Engineering Accomplishments</ProjectSectionHeading>
-            <ProjectSectionText>
-              Built with Node.js, Express.js, React.js, PostgreSQL, Prisma ORM, JWT, Argon2, and REST APIs. Database models were normalized and query indexes optimized to deliver response times under 50ms for complex join queries across inventory and settlement tables.
-            </ProjectSectionText>
-          </ProjectTextRow>
-        </ProjectSection>
-      </ProjectContainer>
-      <Footer />
-    </>
-  );
-};
+export const EnterpriseErp = () => (
+  <CaseStudy
+    slug="enterprise-erp"
+    category="Enterprise software"
+    summary={description}
+    stack={['Node.js', 'Express', 'React', 'PostgreSQL', 'Prisma', 'JWT', 'Argon2']}
+    images={[
+      [dashboard, 'ERP dashboard with sales and order activity'],
+      [login, 'Staff sign-in portal'],
+    ]}
+    sections={[
+      [
+        'One platform, separate services',
+        'I split customer services, partner operations, workforce management and inventory into separate services connected through REST APIs. This lets each team follow its own workflow while sharing a common identity system.',
+      ],
+      [
+        'Access by role',
+        'The identity service hashes passwords with Argon2 and issues signed JWTs at sign-in. Each service checks the roles in the token before returning data or accepting changes.',
+      ],
+      [
+        'Daily operations',
+        'Vendors can onboard partners, settle tickets and apply commission rules. HR staff manage attendance, leave and payroll. Inventory teams see stock changes in real time, receive low-stock alerts and can trace transactions through an audit log.',
+      ],
+      [
+        'Faster reporting',
+        'I normalized the PostgreSQL tables and tuned indexes for joins between inventory and settlement records. Those queries ran in under 50 milliseconds.',
+      ],
+    ]}
+  />
+);

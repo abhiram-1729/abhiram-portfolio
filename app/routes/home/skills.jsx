@@ -1,182 +1,101 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Heading } from '~/components/heading';
+import { Link } from '~/components/link';
 import { Section } from '~/components/section';
-import { Text } from '~/components/text';
-import { DecoderText } from '~/components/decoder-text';
 import styles from './skills.module.css';
 
-const skillCategories = [
+const examples = [
   {
-    id: 'programming',
-    number: '01',
-    title: 'Programming & Web Architecture',
-    subtitle: 'Full-stack languages, core web standards & async microservices',
-    skills: [
-      { name: 'Python', category: 'Backend / AI', desc: 'Core language for end-to-end ML pipelines, script automation, and async FastAPI microservices.' },
-      { name: 'JavaScript (ES6+)', category: 'Full-Stack', desc: 'Modern JavaScript for building reactive frontends and asynchronous Node.js backend systems.' },
-      { name: 'React.js', category: 'Frontend', desc: 'State management, custom hook architectures, component design systems, and dynamic rendering.' },
-      { name: 'Node.js', category: 'Backend', desc: 'Scalable server-side JavaScript runtime for event-driven microservice architectures.' },
-      { name: 'Express.js', category: 'API Framework', desc: 'Lightweight RESTful API services, custom middleware, and authentication routing.' },
-      { name: 'FastAPI', category: 'Python API', desc: 'High-performance async Python API endpoints for serving LLM & ML model inference.' },
-      { name: 'HTML5 & CSS3', category: 'Web Standards', desc: 'Semantic HTML markup, CSS Modules, CSS Grid/Flexbox layouts, and responsive UI design.' },
-    ],
+    area: 'Search & retrieval',
+    tools: 'Python · LangChain · ChromaDB',
+    work: 'I combined keyword and vector search so a question can match both exact terms and related passages. Each answer links back to its sources.',
+    project: 'Document chat',
+    slug: 'rag-chat-assistant',
   },
   {
-    id: 'ai',
-    number: '02',
-    title: 'AI & Generative AI Systems',
-    subtitle: 'Large language models, vector search, RAG pipelines & fine-tuning',
-    skills: [
-      { name: 'PyTorch', category: 'Deep Learning', desc: 'Deep learning framework for tensor computations, model training, and neural network fine-tuning.' },
-      { name: 'Transformers', category: 'Model Architecture', desc: 'Hugging Face ecosystem for sequence-to-sequence models, tokenizers, and model inference.' },
-      { name: 'LLMs & Model Serving', category: 'GenAI Engine', desc: 'Hands-on experience with Llama 3.2 (Ollama), Gemini 1.5, Claude 3.5, and OpenAI GPT APIs.' },
-      { name: 'RAG & Retrieval', category: 'Knowledge Engine', desc: 'Retrieval-Augmented Generation using dense vector search, hybrid BM25 lexical ranking, and multi-query expansion.' },
-      { name: 'LoRA & QLoRA', category: 'Fine-Tuning', desc: 'Parameter-efficient fine-tuning (PEFT) technique for adapting LLMs to domain-specific datasets.' },
-      { name: 'Embeddings & Vector Search', category: 'Semantic AI', desc: 'High-dimensional embedding models, cosine similarity metrics, and semantic vector indexing.' },
-      { name: 'LangChain & LCEL', category: 'AI Orchestration', desc: 'LangChain Expression Language for building composable prompt chains, memory, and tool integration.' },
-      { name: 'Autonomous AI Agents', category: 'Agentic Workflows', desc: 'Multi-agent orchestration utilizing tool calling, semantic ATS scoring, and automated Notion knowledge sync.' },
-      { name: 'Prompt Engineering', category: 'Optimization', desc: 'System prompt design, structured JSON schema output enforcement, and hallucination mitigation.' },
-      { name: 'NLP & ATS Processing', category: 'Text Mining', desc: 'Natural Language Processing for parsing unformatted resume data into structured JSON objects.' },
-      { name: 'Scikit-learn', category: 'Classical ML', desc: 'Supervised/unsupervised algorithms, classification metrics, and feature selection strategies.' },
-    ],
+    area: 'Backend services',
+    tools: 'Node.js · Express · PostgreSQL',
+    work: 'I built a shared sign-in service for HR, inventory and vendor teams. Each service checks the user’s role before allowing an action.',
+    project: 'Enterprise ERP',
+    slug: 'enterprise-erp',
   },
   {
-    id: 'data',
-    number: '03',
-    title: 'Data & Infrastructure',
-    subtitle: 'Relational & vector databases, containerization & cloud services',
-    skills: [
-      { name: 'PostgreSQL & Prisma ORM', category: 'Database Engine', desc: 'Relational schema design, index optimization, complex joins, and Prisma ORM data modeling.' },
-      { name: 'ChromaDB', category: 'Vector Database', desc: 'Embedding storage, collection management, persistence layer, and similarity query execution.' },
-      { name: 'Vector Databases', category: 'Data Architecture', desc: 'High-dimensional vector indexing and fast nearest-neighbor retrieval for RAG workflows.' },
-      { name: 'Supabase & MySQL', category: 'Cloud Storage', desc: 'Managed SQL databases, real-time subscriptions, access control policies, and cloud storage.' },
-      { name: 'AWS & Cloud Hosting', category: 'Infrastructure', desc: 'Practical exposure to AWS EC2, S3 bucket management, and cloud deployment pipelines.' },
-      { name: 'Docker & Microservices', category: 'DevOps', desc: 'Containerizing applications, Dockerfiles, compose multi-container orchestration, and isolated environments.' },
-      { name: 'Pandas & NumPy', category: 'Data Science', desc: 'High-performance data manipulation, matrix operations, clean ETL pipelines, and analytical processing.' },
-      { name: 'CI/CD & Deployments', category: 'Release Engineering', desc: 'Automated build, test, and release deployment pipelines on Vercel and Cloudflare Pages.' },
-    ],
+    area: 'Data & performance',
+    tools: 'PostgreSQL · React · Express',
+    work: 'I tuned database indexes and API queries to handle sales coming in from multiple field agents at once.',
+    project: 'VillageKart',
+    slug: 'vsms',
   },
   {
-    id: 'tools',
-    number: '04',
-    title: 'Engineering Standards & Tools',
-    subtitle: 'Security protocols, version control & AI-assisted development workflow',
-    skills: [
-      { name: 'RESTful Microservices', category: 'System Architecture', desc: 'Designing modular microservices with clean boundary separation and low coupling.' },
-      { name: 'IAM & RBAC Security', category: 'Auth & Access', desc: 'Centralized Identity Access Management using JWT tokens, Argon2 password hashing, and granular RBAC.' },
-      { name: 'Git & Version Control', category: 'Development Workflow', desc: 'Git branching strategies, commit discipline, pull request reviews, and team collaboration.' },
-      { name: 'AI Engineering Tools', category: 'Productivity Stack', desc: 'Leveraging Cursor, Antigravity, GitHub Copilot, Claude, and ChatGPT for rapid prototyping and clean code design.' },
-    ],
+    area: 'Mobile development',
+    tools: 'Flutter · Dart · NestJS',
+    work: 'I connected the driver’s location in the Flutter app to a garage search API. The database handles the distance calculation before the phone receives the results.',
+    project: 'goovahaan',
+    slug: 'goovahaan',
   },
 ];
 
-export const Skills = ({ id, sectionRef, visible }) => {
-  const [activeCategoryId, setActiveCategoryId] = useState('programming');
-  const [hoveredSkill, setHoveredSkill] = useState(null);
+const toolkit = [
+  [
+    'Web & APIs',
+    'JavaScript (ES6+), TypeScript, HTML, CSS, React, Node.js, Express, FastAPI, NestJS, REST APIs',
+  ],
+  [
+    'AI & machine learning',
+    'Python, PyTorch, Transformers, scikit-learn, LangChain, LCEL, RAG, embeddings, LoRA, QLoRA, prompt engineering, AI agents, résumé parsing',
+  ],
+  ['Model serving', 'Ollama, Llama, Gemini, Claude, OpenAI APIs'],
+  ['Data', 'PostgreSQL, Prisma, ChromaDB, MySQL, Supabase, Pandas, NumPy'],
+  ['Infrastructure', 'Docker, AWS, Render, Vercel, Cloudflare Pages, CI/CD, Git'],
+  ['Access control', 'Role-based permissions, JWT, Argon2'],
+  ['Developer tools', 'Cursor, Antigravity, GitHub Copilot, Claude, ChatGPT'],
+];
 
-  const activeCategory = skillCategories.find(c => c.id === activeCategoryId) || skillCategories[0];
-
+export function Skills({ id, sectionRef, visible }) {
   return (
     <Section
-      className={styles.skills}
       as="section"
       id={id}
       ref={sectionRef}
       tabIndex={-1}
+      className={styles.skills}
+      aria-labelledby="skills-heading"
     >
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <Heading className={styles.heading} level={2} data-visible={visible}>
-            <DecoderText text="Technical Expertise" start={visible} delay={300} />
+      <div className={styles.layout}>
+        <header>
+          <Heading level={2} id="skills-heading">
+            Skills
           </Heading>
-          <Text className={styles.subheading} size="l" data-visible={visible}>
-            Production-proven skills in AI/GenAI systems, scalable backend architectures, and data engineering.
-          </Text>
-        </div>
-
-        {/* Minimal Category Selector Tabs */}
-        <div className={styles.categoryNav} data-visible={visible}>
-          {skillCategories.map(category => (
-            <button
-              key={category.id}
-              className={styles.navButton}
-              data-active={activeCategoryId === category.id}
-              onClick={() => {
-                setActiveCategoryId(category.id);
-                setHoveredSkill(null);
-              }}
-            >
-              <span className={styles.navNumber}>{category.number}</span>
-              <span className={styles.navTitle}>{category.title.split(' ')[0]}</span>
-            </button>
+          <p>
+            I work mainly in Python and JavaScript, from document search to the APIs
+            behind sales dashboards.
+          </p>
+        </header>
+        <div>
+          {examples.map(({ area, tools, work, project, slug }) => (
+            <article key={slug} className={styles.entry} data-visible={visible}>
+              <div className={styles.line}>
+                <h3>{area}</h3>
+                <Link href={`/projects/${slug}`}>
+                  {project} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <p>{work}</p>
+              <div className={styles.tools}>{tools}</div>
+            </article>
           ))}
-        </div>
-
-        {/* Category Panel */}
-        <div className={styles.panel} data-visible={visible}>
-          <div className={styles.panelHeader}>
-            <div>
-              <span className={styles.panelNumber}>{activeCategory.number}</span>
-              <h3 className={styles.panelTitle}>{activeCategory.title}</h3>
-              <p className={styles.panelSubtitle}>{activeCategory.subtitle}</p>
-            </div>
-          </div>
-
-          <div className={styles.contentLayout}>
-            {/* Left: Skill Chips Grid */}
-            <div className={styles.skillsList}>
-              {activeCategory.skills.map(skill => {
-                const isHovered = hoveredSkill?.name === skill.name;
-                return (
-                  <motion.button
-                    key={skill.name}
-                    className={styles.skillChip}
-                    data-active={isHovered}
-                    onMouseEnter={() => setHoveredSkill(skill)}
-                    onClick={() => setHoveredSkill(skill)}
-                    whileHover={{ x: 4 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span className={styles.skillDot} />
-                    <span className={styles.skillName}>{skill.name}</span>
-                    <span className={styles.skillTag}>{skill.category}</span>
-                  </motion.button>
-                );
-              })}
-            </div>
-
-            {/* Right: Technical Context Inspector */}
-            <div className={styles.inspector}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={hoveredSkill ? hoveredSkill.name : 'default'}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className={styles.inspectorContent}
-                >
-                  {hoveredSkill ? (
-                    <>
-                      <span className={styles.inspectorBadge}>{hoveredSkill.category}</span>
-                      <h4 className={styles.inspectorTitle}>{hoveredSkill.name}</h4>
-                      <p className={styles.inspectorDesc}>{hoveredSkill.desc}</p>
-                    </>
-                  ) : (
-                    <div className={styles.inspectorPlaceholder}>
-                      <span className={styles.placeholderIcon}>⚡</span>
-                      <p className={styles.placeholderText}>
-                        Hover or select any technology on the left to inspect detailed engineering context and use cases.
-                      </p>
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+          <details className={styles.inventory}>
+            <summary>Languages, frameworks & tools</summary>
+            <dl>
+              {toolkit.map(([group, items]) => (
+                <div key={group}>
+                  <dt>{group}</dt>
+                  <dd>{items}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
       </div>
     </Section>
   );
-};
+}

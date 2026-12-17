@@ -222,6 +222,7 @@
 
     &:hover::after,
     &:active::after,
+    &[aria-current='page']::after,
     &:focus::after {
       transform: scaleX(1) translateY(-1px);
       transform-origin: left;

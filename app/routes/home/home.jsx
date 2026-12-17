@@ -1,3 +1,5 @@
+import { Experience } from './experience';
+import { EngineeringNotes } from './work';
 import p1 from '~/assets/p1.png';
 import p2 from '~/assets/p2.png';
 import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
@@ -8,7 +10,7 @@ import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jp
 import gamestackTexture from '~/assets/gamestack-login.jpg';
 import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
 import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import { Footer } from '~/components/footer';
+import { Button } from '~/components/button';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
 import { Profile } from './profile';
@@ -57,14 +59,7 @@ export const Home = () => {
   const skills = useRef();
 
   useEffect(() => {
-    const sections = [
-      intro,
-      projectOne,
-      projectTwo,
-      projectThree,
-      details,
-      skills,
-    ];
+    const sections = [intro, projectOne, projectTwo, projectThree, details, skills];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -72,8 +67,9 @@ export const Home = () => {
           if (entry.isIntersecting) {
             const section = entry.target;
             observer.unobserve(section);
-            if (visibleSections.includes(section)) return;
-            setVisibleSections(prevSections => [...prevSections, section]);
+            setVisibleSections(previous =>
+              previous.includes(section) ? previous : [...previous, section]
+            );
           }
         });
       },
@@ -101,7 +97,7 @@ export const Home = () => {
       sectionObserver.disconnect();
       indicatorObserver.disconnect();
     };
-  }, [visibleSections]);
+  }, []);
 
   return (
     <div className={styles.home}>
@@ -115,9 +111,9 @@ export const Home = () => {
         sectionRef={projectOne}
         visible={visibleSections.includes(projectOne.current)}
         index={1}
-        title="Multi-Service Enterprise ERP Platform"
-        description="Architected a modular microservices ERP integrating IAM service, partner/vendor portals, HRMS, and real-time inventory operations with Node.js, Express, React, PostgreSQL & Prisma."
-        buttonText="View Details"
+        title="Enterprise ERP"
+        description="I built a shared access system for vendor, HR and inventory teams. Each team can manage its own workflows while the platform tracks stock changes in real time."
+        buttonText="View case study"
         buttonLink="/projects/enterprise-erp"
         model={{
           type: 'laptop',
@@ -136,9 +132,9 @@ export const Home = () => {
         sectionRef={projectTwo}
         visible={visibleSections.includes(projectTwo.current)}
         index={2}
-        title="goovahaan — Vehicle Care & Garage Platform"
-        description="Modular automotive platform connecting vehicle owners, garages, and service providers featuring NestJS microservices, Flutter cross-platform mobile app, and geospatial searches."
-        buttonText="View Details"
+        title="goovahaan"
+        description="Drivers can find nearby garages using their live location. I built the Flutter app and the NestJS services that connect drivers with service providers."
+        buttonText="View case study"
         buttonLink="/projects/goovahaan"
         model={{
           type: 'phone',
@@ -160,9 +156,9 @@ export const Home = () => {
         sectionRef={projectThree}
         visible={visibleSections.includes(projectThree.current)}
         index={3}
-        title="VillageKart Sales Management System (VSMS)"
-        description="End-to-end sales & field operations platform for real-time field tracking, agent workflows, daily revenue monitoring, and automated performance analytics."
-        buttonText="View Details"
+        title="VillageKart"
+        description="I built a sales dashboard that lets managers track field agents, compare territories and see how daily revenue measures up against targets."
+        buttonText="View case study"
         buttonLink="/projects/vsms"
         model={{
           type: 'laptop',
@@ -175,18 +171,24 @@ export const Home = () => {
           ],
         }}
       />
+      <div className={styles.projectAction} id="more-projects">
+        <Button href="/more-projects" iconEnd="arrow-right" iconHoverShift>
+          Show more
+        </Button>
+      </div>
+      <EngineeringNotes />
       <Profile
         sectionRef={details}
         visible={visibleSections.includes(details.current)}
         id="details"
       />
+      <Experience />
       <Skills
         sectionRef={skills}
         visible={visibleSections.includes(skills.current)}
         id="skills"
       />
       <Contact />
-      <Footer />
     </div>
   );
 };

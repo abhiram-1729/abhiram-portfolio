@@ -1,3 +1,14 @@
 .home {
   overflow-x: hidden;
 }
+
+.projectAction {
+  display: flex;
+  justify-content: center;
+  margin: var(--spaceL) 0 var(--space3XL);
+  scroll-margin-top: 30vh;
+}
+
+.home > section[id='project-3'] {
+  margin-bottom: 0;
+}

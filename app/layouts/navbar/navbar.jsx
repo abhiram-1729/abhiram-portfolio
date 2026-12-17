@@ -25,14 +25,47 @@ export const Navbar = () => {
   const scrollToHash = useScrollToHash();
 
   useEffect(() => {
-    // Prevent ssr mismatch by storing this in state
-    setCurrent(`${location.pathname}${location.hash}`);
-  }, [location]);
+    if (location.pathname !== '/') {
+      setCurrent(location.pathname);
+      return;
+    }
+
+    const sections = navLinks
+      .map(({ pathname }) => ({
+        pathname,
+        element: document.getElementById(pathname.split('#')[1]),
+      }))
+      .filter(({ element }) => element);
+
+    // Each link owns the content up to the next linked section, including
+    // all three projects and the engineering notes under Projects.
+    const updateSection = () => {
+      const midpoint = window.innerHeight / 2;
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const active = atEnd
+        ? sections.at(-1)
+        : sections.findLast(
+            ({ element }) => element.getBoundingClientRect().top <= midpoint
+          );
+      setCurrent(active?.pathname);
+    };
+
+    updateSection();
+    const observer = new ResizeObserver(updateSection);
+    observer.observe(document.getElementById('main-content'));
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateSection);
+      window.removeEventListener('resize', updateSection);
+    };
+  }, [location.pathname]);
 
   // Handle smooth scroll nav items
   useEffect(() => {
     if (!target || location.pathname !== '/') return;
-    setCurrent(`${location.pathname}${target}`);
     scrollToHash(target, () => setTarget(null));
   }, [location.pathname, scrollToHash, target]);
 

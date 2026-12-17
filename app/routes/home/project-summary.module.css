@@ -275,3 +275,16 @@
     opacity: 1;
   }
 }
+
+/* Keep left-hand laptop previews and their lettering clear of the copy. */
+@media (min-width: 1041px) {
+  .summary[data-alternate='true'] .model[data-device='laptop'] {
+    --width: 136%;
+    left: 0;
+  }
+
+  .summary[data-alternate='true'] .svg[data-device='laptop'] {
+    right: 0;
+    bottom: 20%;
+  }
+}

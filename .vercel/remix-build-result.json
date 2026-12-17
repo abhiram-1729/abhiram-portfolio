@@ -22,6 +22,7 @@
       "routes/articles_._index": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/projects.slice": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/api.set-theme": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/more-projects": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/projects.vsms": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/articles": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/contact": "nodejs-eyJydW50aW1lIjoibm9kZWpzIn0",
@@ -146,6 +147,15 @@
           "runtime": "nodejs"
         }
       },
+      "routes/more-projects": {
+        "file": "app/routes/more-projects/route.jsx",
+        "id": "routes/more-projects",
+        "path": "more-projects",
+        "parentId": "root",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
       "routes/projects.vsms": {
         "file": "app/routes/projects.vsms/route.js",
         "id": "routes/projects.vsms",
@@ -213,9 +223,9 @@
     }
   },
   "remixConfig": {
-    "appDirectory": "/Users/abhiramrangoon/Documents/portfolio-master/app",
+    "appDirectory": "/Users/abhiramrangoon/personal portfolio/app",
     "basename": "/",
-    "buildDirectory": "/Users/abhiramrangoon/Documents/portfolio-master/build",
+    "buildDirectory": "/Users/abhiramrangoon/personal portfolio/build",
     "future": {
       "v3_fetcherPersist": false,
       "v3_relativeSplatPath": false,
@@ -300,6 +310,12 @@
         "file": "routes/api.set-theme.js",
         "id": "routes/api.set-theme",
         "path": "api/set-theme",
+        "parentId": "root"
+      },
+      "routes/more-projects": {
+        "file": "routes/more-projects/route.jsx",
+        "id": "routes/more-projects",
+        "path": "more-projects",
         "parentId": "root"
       },
       "routes/projects.vsms": {

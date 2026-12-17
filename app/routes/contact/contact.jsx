@@ -1,6 +1,6 @@
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
-import { Divider } from '~/components/divider';
+import poses from '~/assets/contact-poses.png';
 import { Footer } from '~/components/footer';
 import { Heading } from '~/components/heading';
 import { Icon } from '~/components/icon';
@@ -13,14 +13,14 @@ import { useFormInput } from '~/hooks';
 import { useRef } from 'react';
 import { cssProps, msToNum, numToMs } from '~/utils/style';
 import { baseMeta } from '~/utils/meta';
-import { Form, useActionData, useNavigation } from '@remix-run/react';
+import { useFetcher } from '@remix-run/react';
 import styles from './contact.module.css';
 
 export const meta = () => {
   return baseMeta({
     title: 'Contact',
     description:
-      'Send me a message if you\'re interested in discussing a project or if you just want to say hi',
+      "Send me a message if you're interested in discussing a project or if you just want to say hi",
   });
 };
 
@@ -32,16 +32,26 @@ export const Contact = () => {
   const email = useFormInput('');
   const message = useFormInput('');
   const initDelay = tokens.base.durationS;
-  const actionData = useActionData();
-  const { state } = useNavigation();
+  const fetcher = useFetcher();
+  const { state, data: actionData } = fetcher;
+  const pose = actionData?.success ? 2 : email.value || message.value ? 1 : 0;
   const sending = state === 'submitting';
 
   return (
     <Section className={styles.contact} id="contact">
+      <div className={styles.stage} data-pose={pose} aria-hidden="true">
+        <div className={styles.orbit} />
+        <div className={styles.figure}>
+          {[0, 1, 2].map(i => (
+            <div className={styles.pose} key={i} data-visible={pose === i}>
+              <img src={poses} alt="" loading="lazy" width="1536" height="1024" />
+            </div>
+          ))}
+        </div>
+      </div>
       <Transition unmount in={!actionData?.success} timeout={1600}>
         {({ status, nodeRef }) => (
-          <Form
-            unstable_viewTransition
+          <fetcher.Form
             className={styles.form}
             method="post"
             action="/contact"
@@ -51,16 +61,14 @@ export const Contact = () => {
               className={styles.title}
               data-status={status}
               level={3}
-              as="h1"
+              as="h2"
               style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
             >
-              <DecoderText text="Say hello" start={status !== 'exited'} delay={300} />
+              <DecoderText text="Let’s talk" start={status !== 'exited'} delay={300} />
             </Heading>
-            <Divider
-              className={styles.divider}
-              data-status={status}
-              style={getDelay(tokens.base.durationXS, initDelay, 0.4)}
-            />
+            <p className={styles.invite}>
+              Have a project in mind or a role I might fit? Tell me a little about it.
+            </p>
             {/* Hidden honeypot field to identify bots */}
             <Input
               className={styles.botkiller}
@@ -87,7 +95,7 @@ export const Contact = () => {
               data-status={status}
               style={getDelay(tokens.base.durationS, initDelay)}
               autoComplete="off"
-              label="Message"
+              label="Your message"
               name="message"
               maxLength={MAX_MESSAGE_LENGTH}
               {...message}
@@ -129,7 +137,7 @@ export const Contact = () => {
             >
               Send message
             </Button>
-          </Form>
+          </fetcher.Form>
         )}
       </Transition>
       <Transition unmount in={actionData?.success}>
@@ -150,7 +158,7 @@ export const Contact = () => {
               data-status={status}
               style={getDelay(tokens.base.durationXS)}
             >
-              I'll get back to you within a couple days, sit tight
+              Thanks for reaching out. I’ll reply to the email you shared.
             </Text>
             <Button
               secondary
@@ -158,7 +166,7 @@ export const Contact = () => {
               className={styles.completeButton}
               data-status={status}
               style={getDelay(tokens.base.durationM)}
-              href="/"
+              href="/#intro"
               icon="chevron-right"
             >
               Back to homepage

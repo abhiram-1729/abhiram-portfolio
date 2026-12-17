@@ -1,4 +1,3 @@
-import earthModel from '~/assets/earth.glb';
 import mwnx from '~/assets/milkyway-nx.hdr';
 import mwny from '~/assets/milkyway-ny.hdr';
 import mwnz from '~/assets/milkyway-nz.hdr';
@@ -108,7 +107,15 @@ const opacitySpringConfig = {
 
 const EarthContext = createContext({});
 
-export const Earth = ({
+// Keep the article readable in builds without the optional globe model.
+const earthModel = Object.values(
+  import.meta.glob('../../assets/earth.glb', { eager: true, import: 'default' })
+)[0];
+
+export const Earth = props =>
+  earthModel ? <EarthScene {...props} /> : <>{props.children}</>;
+
+const EarthScene = ({
   position = [0, 0, 0],
   scale = 1,
   hideMeshes = [],
@@ -688,7 +695,12 @@ export const Earth = ({
   );
 };
 
-export const EarthSection = memo(
+export const EarthSection = props =>
+  earthModel ? <SceneSection {...props} /> : props.children ? (
+    <div style={{ marginBlock: 'var(--space2XL)' }}>{props.children}</div>
+  ) : null;
+
+const SceneSection = memo(
   ({
     children,
     scrim,

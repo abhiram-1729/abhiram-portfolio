@@ -16,6 +16,7 @@ import GothamMedium from '~/assets/fonts/gotham-medium.woff2';
 import { useEffect } from 'react';
 import { Error } from '~/layouts/error';
 import { VisuallyHidden } from '~/components/visually-hidden';
+import { PortfolioGuide } from '~/layouts/case-study';
 import { Navbar } from '~/layouts/navbar';
 import { Progress } from '~/components/progress';
 import config from '~/config.json';
@@ -123,6 +124,7 @@ export default function App() {
             Skip to main content
           </VisuallyHidden>
           <Navbar />
+          <PortfolioGuide />
           <main
             id="main-content"
             className={styles.container}
