@@ -1,13 +1,10 @@
-const fs = require('fs-extra');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const src = 'node_modules/three/examples/jsm/libs/draco/gltf';
-const output = 'public/draco';
+const source = path.join('node_modules', 'three', 'examples', 'jsm', 'libs', 'draco', 'gltf');
+const output = path.join('public', 'draco');
 
-// Copy draco decoder from three.js into the public directory
-fs.copy(`${src}/draco_decoder.wasm`, `${output}/draco_decoder.wasm`, err => {
-  if (err) return console.error(err);
-});
-
-fs.copy(`${src}/draco_wasm_wrapper.js`, `${output}/draco_wasm_wrapper.js`, err => {
-  if (err) return console.error(err);
-});
+fs.mkdirSync(output, { recursive: true });
+for (const file of ['draco_decoder.wasm', 'draco_wasm_wrapper.js']) {
+  fs.copyFileSync(path.join(source, file), path.join(output, file));
+}
