@@ -36,7 +36,10 @@
 
 .content {
   display: grid;
-  grid-template-columns: 1fr 50%;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  row-gap: var(--space2XL);
   grid-column-gap: var(--space2XL);
   max-width: var(--maxWidthL);
   width: 100%;
@@ -52,7 +55,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 40px;
+  min-width: 0;
   transform: translate3d(0, 0, 0);
 }
 
@@ -68,7 +71,8 @@
 }
 
 .description {
-  margin-bottom: var(--spaceXL);
+  margin-bottom: var(--spaceL);
+  text-wrap: pretty;
   opacity: 0;
   transition: opacity var(--durationXL) ease var(--durationL);
 
@@ -78,16 +82,11 @@
 }
 
 .tag {
-  margin-top: 220px;
-  margin-bottom: 40px;
+  margin-bottom: var(--spaceM);
   display: grid;
   grid-template-columns: var(--space4XL) 1fr;
   gap: 12px;
   align-items: center;
-
-  @media (--mediaTablet) {
-    margin-top: 30px;
-  }
 }
 
 .tagText {
@@ -120,8 +119,8 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  transform: translate3d(50%, -20%, 0);
-  height: 100%;
+  transform: translateX(45%);
+  height: 78%;
   z-index: var(--zIndex3);
   opacity: 0;
   transition: opacity var(--durationM) ease var(--durationL);
@@ -133,6 +132,9 @@
 }
 
 .button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spaceM);
   opacity: 0;
   transition: opacity var(--durationXL) ease var(--durationL);
 

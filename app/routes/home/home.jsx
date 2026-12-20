@@ -10,10 +10,10 @@ import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jp
 import gamestackTexture from '~/assets/gamestack-login.jpg';
 import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
 import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import { Button } from '~/components/button';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
 import { Profile } from './profile';
+import { ProjectStrip } from './project-strip';
 import { ProjectSummary } from './project-summary';
 import { Skills } from './skills';
 import { Contact } from '../contact/contact';
@@ -106,76 +106,73 @@ export const Home = () => {
         sectionRef={intro}
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="Enterprise ERP"
-        description="I built a shared access system for vendor, HR and inventory teams. Each team can manage its own workflows while the platform tracks stock changes in real time."
-        buttonText="View case study"
-        buttonLink="/projects/enterprise-erp"
-        model={{
-          type: 'laptop',
-          alt: 'Enterprise ERP Platform Dashboard',
-          textures: [
-            {
-              srcSet: `${p1} 1280w`,
-              placeholder: sprTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title="goovahaan"
-        description="Drivers can find nearby garages using their live location. I built the Flutter app and the NestJS services that connect drivers with service providers."
-        buttonText="View case study"
-        buttonLink="/projects/goovahaan"
-        model={{
-          type: 'phone',
-          alt: 'goovahaan Mobile App interface',
-          textures: [
-            {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
-            },
-            {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
-            },
-          ],
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title="VillageKart"
-        description="I built a sales dashboard that lets managers track field agents, compare territories and see how daily revenue measures up against targets."
-        buttonText="View case study"
-        buttonLink="/projects/vsms"
-        model={{
-          type: 'laptop',
-          alt: 'VillageKart VSMS Operations Platform',
-          textures: [
-            {
-              srcSet: `${p2} 1280w`,
-              placeholder: sliceTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <div className={styles.projectAction} id="more-projects">
-        <Button href="/more-projects" iconEnd="arrow-right" iconHoverShift>
-          Show more
-        </Button>
-      </div>
+      <ProjectStrip>
+        <ProjectSummary
+          id="enterprise-erp-summary"
+          sectionRef={projectOne}
+          visible={visibleSections.includes(projectOne.current)}
+          index={1}
+          title="Enterprise ERP"
+          description="I built a shared access system for vendor, HR and inventory teams. Each team can manage its own workflows while the platform tracks stock changes in real time."
+          buttonText="View case study"
+          buttonLink="/projects/enterprise-erp"
+          model={{
+            type: 'laptop',
+            alt: 'Enterprise ERP Platform Dashboard',
+            textures: [
+              {
+                srcSet: `${p1} 1280w`,
+                placeholder: sprTexturePlaceholder,
+              },
+            ],
+          }}
+        />
+        <ProjectSummary
+          id="project-2"
+          alternate
+          sectionRef={projectTwo}
+          visible={visibleSections.includes(projectTwo.current)}
+          index={2}
+          title="goovahaan"
+          description="Drivers can find nearby garages using their live location. I built the Flutter app and the NestJS services that connect drivers with service providers."
+          buttonText="View case study"
+          buttonLink="/projects/goovahaan"
+          model={{
+            type: 'phone',
+            alt: 'goovahaan Mobile App interface',
+            textures: [
+              {
+                srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
+                placeholder: gamestackTexturePlaceholder,
+              },
+              {
+                srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
+                placeholder: gamestackTexture2Placeholder,
+              },
+            ],
+          }}
+        />
+        <ProjectSummary
+          id="project-3"
+          sectionRef={projectThree}
+          visible={visibleSections.includes(projectThree.current)}
+          index={3}
+          title="VillageKart"
+          description="I built a sales dashboard that lets managers track field agents, compare territories and see how daily revenue measures up against targets."
+          buttonText="View case study"
+          buttonLink="/projects/vsms"
+          model={{
+            type: 'laptop',
+            alt: 'VillageKart VSMS Operations Platform',
+            textures: [
+              {
+                srcSet: `${p2} 1280w`,
+                placeholder: sliceTexturePlaceholder,
+              },
+            ],
+          }}
+        />
+      </ProjectStrip>
       <EngineeringNotes />
       <Profile
         sectionRef={details}

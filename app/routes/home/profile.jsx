@@ -21,10 +21,18 @@ const ProfileText = ({ visible, titleId }) => (
       <DecoderText text="Hi there" start={visible} delay={500} />
     </Heading>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      I’m <strong>Abhiram Rangoon</strong>, a Junior Software Engineer at Villagkart. I work on enterprise resource planning (ERP) software and specialize in machine learning, retrieval-augmented generation and microservices.
+      I’m <strong>Abhiram Rangoon</strong>, a Junior Software Engineer at Villagkart.
+      I build enterprise resource planning (ERP) software that helps teams track
+      inventory, manage access and monitor sales.
     </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
-      My stack includes <strong>Python, PyTorch, LangChain, Node.js, React, and Vector DBs</strong>. I focus on translating real-world engineering challenges into high-performance, reliable AI solutions.
+      I built Document chat so readers can check where an AI answer comes from.
+      It uses retrieval-augmented generation to answer questions about uploaded
+      documents and cite the relevant passages.
+    </Text>
+    <Text className={styles.description} data-visible={visible} size="l" as="p">
+      I use <strong>Python, PyTorch, LangChain and vector databases</strong> for
+      machine learning and search. I build <strong>Node.js</strong> microservices and <strong>React</strong> interfaces.
     </Text>
   </Fragment>
 );
@@ -48,8 +56,19 @@ export const Profile = ({ id, visible, sectionRef }) => {
         {({ visible, nodeRef }) => (
           <div className={styles.content} ref={nodeRef}>
             <div className={styles.column}>
+              <div className={styles.tag} aria-hidden>
+                <Divider
+                  notchWidth="64px"
+                  notchHeight="8px"
+                  collapsed={!visible}
+                  collapseDelay={1000}
+                />
+                <div className={styles.tagText} data-visible={visible}>
+                  About me
+                </div>
+              </div>
               <ProfileText visible={visible} titleId={titleId} />
-              <div className={styles.button} data-visible={visible} style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+              <div className={styles.button} data-visible={visible}>
                 <Button
                   secondary
                   href="/contact"
@@ -69,25 +88,14 @@ export const Profile = ({ id, visible, sectionRef }) => {
               </div>
             </div>
             <div className={styles.column}>
-              <div className={styles.tag} aria-hidden>
-                <Divider
-                  notchWidth="64px"
-                  notchHeight="8px"
-                  collapsed={!visible}
-                  collapseDelay={1000}
-                />
-                <div className={styles.tagText} data-visible={visible}>
-                  About me
-                </div>
-              </div>
               <div className={styles.image}>
                 <Image
                   reveal
                   delay={100}
                   placeholder={profileImgPlaceholder}
                   srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
-                  width={960}
-                  height={1280}
+                  width={1098}
+                  height={1433}
                   sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
                   alt="Abhiram Rangoon - AI & Software Engineer"
                 />
