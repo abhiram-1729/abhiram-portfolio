@@ -71,3 +71,19 @@
     }
   }
 }
+
+@media (--mediaMobile) {
+  .section h2 {
+    font-size: clamp(30px, 9vw, 40px);
+    margin-bottom: 24px;
+  }
+
+  .note summary {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    padding-block: 20px;
+  }
+
+  .note p {
+    margin: 0 0 24px;
+  }
+}

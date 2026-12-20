@@ -1,3 +1,4 @@
+import codingPortrait from '~/assets/skills-coding.webp';
 import { Heading } from '~/components/heading';
 import { Link } from '~/components/link';
 import { Section } from '~/components/section';
@@ -69,6 +70,15 @@ export function Skills({ id, sectionRef, visible }) {
             I work mainly in Python and JavaScript, from document search to the APIs
             behind sales dashboards.
           </p>
+          <img
+            className={styles.portrait}
+            src={codingPortrait}
+            width="1024"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            alt="Abhiram giving a thumbs-up at his laptop"
+          />
         </header>
         <div>
           {examples.map(({ area, tools, work, project, slug }) => (

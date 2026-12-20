@@ -5,6 +5,7 @@
 
     @media (--mediaMobile) {
       scroll-margin-top: var(--mobileNavOffset);
+      padding-right: 32px;
     }
 
     .heading + & {
@@ -31,6 +32,8 @@
     }
 
     @media (--mediaMobile) {
+      right: 0;
+      transform: translateY(-50%);
       padding: 0;
     }
   }

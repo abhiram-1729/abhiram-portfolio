@@ -107,3 +107,17 @@
     height: clamp(145px, 24svh, 240px);
   }
 }
+
+@media (--mediaMobile) {
+  .inner h2 {
+    font-size: clamp(36px, 10vw, 46px);
+  }
+
+  .role h3 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .role, .experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

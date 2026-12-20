@@ -173,7 +173,7 @@
     display: block;
     margin-bottom: 12px;
   }
-  @media (max-width: 1000px) {
+  @media (--mediaTablet) {
     .study {
       width: 72%;
       margin-left: 19%;
@@ -182,7 +182,7 @@
     .hero,
     .section,
     .flow {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
     .art {
@@ -434,5 +434,60 @@
       outline: 2px solid currentColor;
       outline-offset: -3px;
     }
+  }
+}
+
+@media (--mediaTablet) {
+  .study {
+    overflow-wrap: anywhere;
+  }
+
+  .screen figcaption {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .launch {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .launch .portrait {
+    width: clamp(52px, 14vw, 68px);
+  }
+
+  .picker {
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (--mediaMobile) {
+  .study .hero {
+    margin-top: 28px;
+  }
+
+  .study .summary,
+  .study .section p {
+    font-size: 16px;
+  }
+
+  .study .flow li {
+    padding-inline: 18px;
+    font-size: 17px;
+  }
+
+  .study .next {
+    padding-right: 48px;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+
+  .picker > div {
+    padding: 10px;
+  }
+
+  .picker a {
+    gap: 8px;
+    padding-inline: 8px;
   }
 }

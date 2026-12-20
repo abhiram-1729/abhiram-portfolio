@@ -112,3 +112,78 @@
     font-size: 16px;
   }
 }
+
+@media (--mediaMobile) {
+  .skills {
+    padding-block: 84px 40px;
+  }
+
+  .entry {
+    padding-block: 20px;
+  }
+
+  .layout header p {
+    font-size: 17px;
+  }
+
+  .line {
+    row-gap: 4px;
+  }
+
+  .line a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tools {
+    overflow-wrap: anywhere;
+  }
+}
+
+.portrait {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin-top: 28px;
+  border-radius: 18px;
+}
+
+@media (--mediaTablet) {
+  .layout header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(92px, 28vw, 168px);
+    column-gap: clamp(14px, 4vw, 32px);
+    align-items: center;
+  }
+
+  .layout header h2 {
+    align-self: end;
+  }
+
+  .layout header p {
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .portrait {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    margin-top: 0;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .layout header h2 {
+    align-self: center;
+  }
+
+  .portrait {
+    grid-row: 1;
+  }
+
+  .layout header p {
+    grid-column: 1 / -1;
+  }
+}

@@ -283,3 +283,10 @@
     }
   }
 }
+
+@media (--mediaMobile) {
+  .arrow {
+    left: 0;
+    padding-left: 0;
+  }
+}

@@ -1,3 +1,4 @@
+import invitation from '~/assets/project-invitation.webp';
 import { Children, useEffect, useRef, useState } from 'react';
 import { Button } from '~/components/button';
 import { Heading } from '~/components/heading';
@@ -50,13 +51,24 @@ export function ProjectStrip({ children }) {
       >
         {children}
         <section id="more-projects" className={styles.more} aria-labelledby="more-title">
-          <Heading as="h2" level={2} id="more-title">
-            More projects
-          </Heading>
-          <p>Document chat, AI Research Copilot and Smart Hiring Assistant</p>
-          <Button href="/more-projects" iconEnd="arrow-right" iconHoverShift>
-            Show all
-          </Button>
+          <img
+            className={styles.invitation}
+            src={invitation}
+            width="1024"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            alt="Abhiram at his desk with a sign saying “Let’s build something awesome!”"
+          />
+          <div className={styles.moreCopy}>
+            <Heading as="h2" level={2} id="more-title">
+              More projects
+            </Heading>
+            <p>Document chat, AI Research Copilot and Smart Hiring Assistant</p>
+            <Button href="/more-projects" iconEnd="arrow-right" iconHoverShift>
+              Show all
+            </Button>
+          </div>
         </section>
       </div>
       <div className={styles.controls}>

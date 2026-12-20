@@ -86,11 +86,37 @@
 
 .more {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 112px);
+  padding-inline: max(12vw, var(--spaceOuter));
+}
+
+.invitation {
+  width: min(30vw, 52svh, 380px);
+  height: auto;
+  border-radius: 20px;
+}
+
+@media (--mediaTablet) and (orientation: portrait), (max-width: 639px) {
+  .more {
+    flex-direction: column;
+    gap: 24px;
+    padding: 76px var(--spaceOuter) 24px;
+  }
+
+  .invitation {
+    width: min(52vw, 28svh, 280px);
+    border-radius: 16px;
+  }
+}
+
+.moreCopy {
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--spaceL);
 
   &::before {
     content: '';
@@ -115,4 +141,35 @@
   display: flex;
   justify-content: center;
   margin: var(--spaceL) 0 var(--space3XL);
+}
+
+@media (--mediaTablet) {
+  .track > section[id] {
+    min-height: calc(100svh - 76px);
+  }
+
+  .controls {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .projectAction {
+    padding-inline: var(--spaceOuter);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Leave a clear touch target for the floating shortcut. */
+  .controls {
+    padding-inline: 12px 76px;
+  }
+
+  .direction {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .more h2 {
+    font-size: clamp(30px, 9vw, 42px);
+  }
 }

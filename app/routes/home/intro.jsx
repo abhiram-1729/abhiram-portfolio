@@ -149,7 +149,9 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
               <div aria-hidden="true" className={styles.outline}>
                 <div className={styles.lettering}>
                   {config.name.split(' ').map(word => (
-                    <span key={word}>{word}</span>
+                    <span key={word} data-word={word}>
+                      {word}
+                    </span>
                   ))}
                 </div>
               </div>

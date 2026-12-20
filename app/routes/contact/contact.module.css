@@ -121,28 +121,30 @@
 .contact .footer {
   grid-column: 1 / -1;
 }
-@media (max-width: 900px) {
+@media (--mediaTablet) {
   .contact {
     grid-template-columns: minmax(0, 520px);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto auto;
+    align-content: center;
     padding-top: 96px;
   }
   .stage {
     width: 100%;
-    height: 190px;
+    height: 170px;
   }
   .orbit {
-    width: 172px;
+    width: 150px;
   }
   .figure {
-    width: 111px;
+    width: 100px;
   }
   .contact .form,
   .contact .complete {
     grid-area: 2 / 1;
   }
   .form {
-    padding: 24px 22px;
+    padding: clamp(16px, 5vw, 28px);
+    min-width: 0;
     border-radius: 20px;
   }
   .invite {
@@ -153,7 +155,10 @@
     min-height: 90px;
   }
   .contact .footer {
-    padding-bottom: 100px;
+    width: 100%;
+    padding-inline: 0;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    row-gap: 8px;
   }
 }
 .title {
@@ -402,5 +407,18 @@
 
   &:global {
     animation: fade-in var(--durationL) ease var(--durationXL) forwards;
+  }
+}
+
+@media (--mediaTablet) {
+  .form :is(input, textarea) {
+    font-size: 16px;
+    scroll-margin-block: 90px;
+  }
+
+  .form .button,
+  .completeButton {
+    max-width: 100%;
+    padding-inline: 16px;
   }
 }

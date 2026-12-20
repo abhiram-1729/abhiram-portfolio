@@ -80,3 +80,14 @@
     }
   }
 }
+
+@media (--mediaTablet) {
+  :global(main) :is(h1, h2, h3, p, li, dd, figcaption) {
+    overflow-wrap: anywhere;
+  }
+
+  :global(main) :is(pre, table) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

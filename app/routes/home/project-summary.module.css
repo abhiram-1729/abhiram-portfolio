@@ -288,3 +288,72 @@
     bottom: 20%;
   }
 }
+
+@media (--mediaTablet) {
+  .summary {
+    max-height: none;
+    margin-block: var(--spaceXL);
+    padding-block: 64px var(--spaceL);
+  }
+
+  .content {
+    row-gap: 16px;
+    max-width: 520px;
+  }
+
+  .preview {
+    width: min(100%, 46svh, 440px);
+    height: auto;
+    aspect-ratio: 1.25;
+  }
+
+  .preview .model[data-device='laptop'] {
+    --width: 132%;
+    position: absolute;
+    inset: auto;
+  }
+
+  .preview .model[data-device='phone'] {
+    --width: 66%;
+    position: absolute;
+    inset: auto;
+    max-height: none;
+  }
+
+  .preview .svg[data-device] {
+    width: 68%;
+    right: auto;
+    bottom: 11%;
+  }
+
+  .details {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .index, .title {
+    margin-bottom: 14px;
+  }
+
+  .description {
+    margin-bottom: 20px;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 1040px) and (min-width: 640px) and (max-height: 540px) {
+  .summary .content,
+  .summary[data-alternate='true'] .content {
+    max-width: 880px;
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 4vw;
+  }
+
+  .details {
+    grid-area: 1 / 2;
+  }
+
+  .preview {
+    width: min(100%, 65svh);
+  }
+}

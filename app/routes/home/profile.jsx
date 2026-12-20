@@ -1,7 +1,5 @@
 import config from '~/config.json';
-import profileImgLarge from '~/assets/profile-large.jpg';
-import profileImgPlaceholder from '~/assets/profile-placeholder.jpg';
-import profileImg from '~/assets/profile.jpg';
+import profileImg from '~/assets/aboutme.webp';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Divider } from '~/components/divider';
@@ -11,7 +9,6 @@ import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
 import { Fragment, useState } from 'react';
-import { media } from '~/utils/style';
 import katakana from './katakana.svg';
 import styles from './profile.module.css';
 
@@ -20,6 +17,11 @@ const ProfileText = ({ visible, titleId }) => (
     <Heading className={styles.title} data-visible={visible} level={3} id={titleId}>
       <DecoderText text="Hi there" start={visible} delay={500} />
     </Heading>
+    <Text className={styles.mobileBio} data-visible={visible} size="l" as="p">
+      I’m <strong>Abhiram Rangoon</strong>, a Junior Software Engineer at Villagkart.
+      I build ERP tools for inventory and sales, and AI search tools that show
+      where each answer comes from.
+    </Text>
     <Text className={styles.description} data-visible={visible} size="l" as="p">
       I’m <strong>Abhiram Rangoon</strong>, a Junior Software Engineer at Villagkart.
       I build enterprise resource planning (ERP) software that helps teams track
@@ -92,11 +94,10 @@ export const Profile = ({ id, visible, sectionRef }) => {
                 <Image
                   reveal
                   delay={100}
-                  placeholder={profileImgPlaceholder}
-                  srcSet={`${profileImg} 480w, ${profileImgLarge} 960w`}
-                  width={1098}
-                  height={1433}
-                  sizes={`(max-width: ${media.mobile}px) 100vw, 480px`}
+                  placeholder={profileImg}
+                  src={profileImg}
+                  width={1013}
+                  height={1280}
                   alt="Abhiram Rangoon - AI & Software Engineer"
                 />
                 <svg className={styles.svg} data-visible={visible} viewBox="0 0 136 766">
