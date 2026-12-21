@@ -147,6 +147,18 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
                 </svg>
               </div>
               <div aria-hidden="true" className={styles.outline}>
+                <svg width="0" height="0" style={{ position: 'absolute' }}>
+                  <defs>
+                    {[1, 2].map(radius => (
+                      <filter key={radius} id={`name-inset-${radius}`} colorInterpolationFilters="sRGB">
+                        <feMorphology in="SourceAlpha" operator="erode" radius={radius} result="inside" />
+                        <feFlood floodColor="var(--textTitle)" floodOpacity="0.94" />
+                        <feComposite in2="inside" operator="in" />
+                        <feComposite in2="SourceGraphic" operator="over" />
+                      </filter>
+                    ))}
+                  </defs>
+                </svg>
                 <div className={styles.lettering}>
                   {config.name.split(' ').map(word => (
                     <span key={word} data-word={word}>

@@ -69,15 +69,26 @@
     position: absolute;
     inset: 0;
     opacity: 0;
-    color: color-mix(in srgb, var(--textTitle) 78%, transparent);
-    -webkit-text-stroke: clamp(1px, 0.18vw, 3px) #10294e;
-    text-shadow: 0 0 0.055em color-mix(in srgb, var(--accent) 48%, transparent),
-      0 0 0.16em color-mix(in srgb, var(--accent) 22%, transparent);
+    /* Clip the blue edge and sheen to the glyphs, leaving the backdrop clean. */
+    color: transparent;
+    background: linear-gradient(
+      110deg, #163961 35%, #285983 44%, #96dcff 49%, #e3f9ff 50%,
+      #70bde9 52%, #214b79 57%, #163961 65%
+    ) 100% 50% / 300% 100%;
+    background-clip: text;
+    -webkit-text-stroke: 0;
+    filter: url("#name-inset-2") drop-shadow(0 0 0.045em #58bfff55);
+
+    @media (--mediaTablet) {
+      filter: url("#name-inset-1") drop-shadow(0 0 0.045em #58bfff55);
+    }
     animation: nameLight 12s ease-in-out 3s infinite;
   }
 }
 
 @keyframes nameLight {
+  0% { background-position: 100% 50%; }
+  24%, 100% { background-position: 0% 50%; }
   0%, 24%, 100% {
     opacity: 0;
   }
